@@ -18,19 +18,19 @@ public static class TransferFeeCalculator
     public const decimal CrossCurrencyRate = 0.005m;
     public const decimal CrossCurrencyMinimumFee = 2.00m;
 
-    public static decimal crossCurrency(decimal amount, bool crossCurrency)
+    public static decimal Compute(decimal amount, bool crossCurrency)
     {
         if (!crossCurrency)
         {
             return SameCurrencyFee;
         }
 
-        var fee = Math.Round((double)amount * (double)CrossCurrencyRate, 2);
+        var fee = Math.Round(amount * CrossCurrencyRate, 2, MidpointRounding.AwayFromZero);
 
-        return Math.Max((decimal)fee, CrossCurrencyMinimumFee);
+        return Math.Max(fee, CrossCurrencyMinimumFee);
     }
     public static decimal TotalDebit(decimal amount, bool crossCurrency)
     {
-        return amount + crossCurrency(amount, crossCurrency);
+        return amount + Compute(amount, crossCurrency);
     }
 }
